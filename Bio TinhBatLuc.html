@@ -281,7 +281,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 <div class="vignette"></div>
 <div class="cursor-glow" id="cursor-glow"></div>
 <div class="bg-wings" id="bg-wings"></div>
-<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="true" aria-label="Bật hoặc tắt nhạc Spotify" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
+<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Bật hoặc tắt nhạc Spotify" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
 
 <main id="welcome-screen">
     <div class="welcome-text">
@@ -533,7 +533,7 @@ function finish() {
 const welcome = $('welcome-screen'), bio = $('bio-screen'), flash = $('flash');
 const stage = $('stage'), glass = $('glass'), fx = $('fx');
 const musicToggle = $('music-toggle');
-let musicEnabled = true;
+let musicEnabled = false;
 function loadSpotifyMusic() {
     const spotifyEmbed = $('spotify-embed');
     if (!spotifyEmbed) return;
