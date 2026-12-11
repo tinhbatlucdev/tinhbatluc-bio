@@ -55,6 +55,19 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 .slider-wrapper { position: relative; padding: 10px; border-radius: 70px; animation: riseIn 1s var(--ease-out) .7s backwards; }
 .slider-wrapper::before { content: ''; position: absolute; inset: -26px; border-radius: 60px; background: radial-gradient(ellipse at center, rgba(255,255,255,.2), transparent 65%); filter: blur(12px); animation: fogPulse 3s ease-in-out infinite alternate; pointer-events: none; }
 .slider-wrapper::after { content: ''; position: absolute; inset: -8px; border-radius: 70px; background: conic-gradient(from var(--ang), transparent 0%, rgba(255,255,255,.38) 10%, transparent 28%, rgba(160,170,255,.32) 60%, transparent 78%); filter: blur(8px); animation: angSpin 5s linear infinite; pointer-events: none; }
+.slider-container { width: 280px; }
+.music-toggle {
+    position: absolute; right: 7px; top: 50%; z-index: 5;
+    translate: 0 -50%; width: 48px; height: 36px; padding: 0;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    border: 1px solid rgba(220,205,255,.35); border-radius: 22px;
+    color: rgba(255,255,255,.72); background: rgba(24,16,43,.78);
+    font: 700 .72rem/1 system-ui, sans-serif; cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(190,160,255,.12), 0 0 10px rgba(160,130,255,.12);
+    touch-action: manipulation;
+}
+.music-toggle[aria-checked="true"] { color: #fff; border-color: rgba(210,185,255,.8); background: rgba(112,75,170,.55); box-shadow: 0 0 14px rgba(174,130,255,.42), inset 0 0 9px rgba(255,255,255,.16); }
+.music-toggle .music-state { font-size: .58rem; letter-spacing: .2px; }
 .slider-container { position: relative; z-index: 1; width: 230px; height: 58px; border-radius: 58px; overflow: hidden; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 24px rgba(255,255,255,.10), inset 0 0 12px rgba(0,0,0,.5); transition: border-color .3s, box-shadow .3s; }
 .slider-container:hover { border-color: rgba(255,255,255,.5); box-shadow: 0 0 34px rgba(255,255,255,.28), inset 0 0 12px rgba(0,0,0,.5); }
 .slider-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(180,190,255,.38)); }
@@ -269,6 +282,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
         <div class="slider-container" id="slider-container">
             <div class="slider-fill" id="slider-fill"></div>
             <div class="slider-wave"></div>
+            <button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="true" aria-label="Bật hoặc tắt nhạc Spotify"><span aria-hidden="true">♫</span><span class="music-state">ON</span></button>
             <div class="slider-text" id="slider-text"><span class="shimmer">Kéo</span><span>🪽</span><span class="shimmer">để vào</span><b class="chev">›››</b></div>
             <div class="slider-thumb" id="slider-thumb" role="slider" tabindex="0" aria-label="Kéo để vào" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="wing-ring"></div><div class="wing-ring-2"></div><span class="icon-wing">🪽</span>
@@ -459,7 +473,7 @@ if (avatarImg.complete && avatarImg.naturalWidth === 0) useFallback();
 
 const track = $('slider-container'), thumb = $('slider-thumb'), fill = $('slider-fill'), label = $('slider-text');
 let max = 0, cur = 0, dragging = false, startX = 0, done = false;
-const measure = () => { max = Math.max(1, track.clientWidth - thumb.offsetWidth - 8); };
+const measure = () => { max = Math.max(1, track.clientWidth - thumb.offsetWidth - 58); };
 function setX(x, animate) {
     cur = x;
     const tr = animate ? '.4s cubic-bezier(.22,1,.36,1)' : 'none';
@@ -508,16 +522,37 @@ function finish() {
 
 const welcome = $('welcome-screen'), bio = $('bio-screen'), flash = $('flash');
 const stage = $('stage'), glass = $('glass'), fx = $('fx');
+const musicToggle = $('music-toggle');
+let musicEnabled = true;
+function loadSpotifyMusic() {
+    const spotifyEmbed = $('spotify-embed');
+    if (!spotifyEmbed) return;
+    if (!spotifyEmbed.dataset.loaded) {
+        spotifyEmbed.src = 'https://open.spotify.com/embed/track/6zTJvSZOSOgkQFZ97c5Rfj?utm_source=generator&theme=0&autoplay=1';
+        spotifyEmbed.dataset.loaded = 'true';
+    }
+}
+if (musicToggle) {
+    musicToggle.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        musicEnabled = !musicEnabled;
+        musicToggle.setAttribute('aria-checked', String(musicEnabled));
+        musicToggle.querySelector('.music-state').textContent = musicEnabled ? 'ON' : 'OFF';
+        if (musicEnabled && opened) loadSpotifyMusic();
+        if (!musicEnabled) {
+            const player = $('spotify-embed');
+            if (player) { player.src = 'about:blank'; delete player.dataset.loaded; }
+        }
+    });
+}
+
 let opened = false, fxTimer = null;
 function openBio() {
     if (opened) return;
     opened = true;
     if (navigator.vibrate) navigator.vibrate(18);
-    const spotifyEmbed = $('spotify-embed');
-    if (spotifyEmbed && !spotifyEmbed.dataset.loaded) {
-        spotifyEmbed.src = 'https://open.spotify.com/embed/track/6zTJvSZOSOgkQFZ97c5Rfj?utm_source=generator&theme=0&autoplay=1';
-        spotifyEmbed.dataset.loaded = 'true';
-    }
+    if (musicEnabled) loadSpotifyMusic();
     flash.classList.add('go');
     welcome.classList.add('hide-welcome');
     setTimeout(() => {
