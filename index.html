@@ -164,21 +164,6 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 @keyframes nameGlow { from { filter: drop-shadow(0 0 4px rgba(255,255,255,.2)); } to { filter: drop-shadow(0 0 14px rgba(255,255,255,.55)); } }
 .divider { height: 1px; width: 0; margin-top: 10px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transition: width 1.2s var(--ease-out) .2s; }
 .glass.revealed .divider { width: 150px; }
-.spotify-player {
-    width: min(300px, 82vw);
-    height: 80px;
-    margin-top: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(204, 185, 255, .28);
-    border-radius: 13px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .28), 0 0 18px rgba(150, 110, 255, .12);
-    opacity: 0;
-    translate: 0 8px;
-    transition: opacity .8s ease .45s, translate .8s ease .45s;
-}
-.glass.revealed .spotify-player { opacity: 1; translate: 0 0; }
-.spotify-player iframe { display: block; width: 100%; height: 80px; border: 0; }
-
 .admin-bio {
     display: flex;
     flex-direction: column;
@@ -281,7 +266,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 <div class="vignette"></div>
 <div class="cursor-glow" id="cursor-glow"></div>
 <div class="bg-wings" id="bg-wings"></div>
-<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Bật hoặc tắt nhạc Spotify" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
+<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
 
 <main id="welcome-screen">
     <div class="welcome-text">
@@ -320,9 +305,6 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
                         <span>Tôi Là Dev Aim, File, App</span>
                         <span>Tôi Đến Từ Việt Nam</span>
                         <span>Uy Tín - Chất Lượng Tạo Nên Thương Hiệu.</span>
-                    </div>
-                    <div class="spotify-player" aria-label="Spotify music player">
-                        <iframe id="spotify-embed" title="Spotify music player" src="about:blank" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
                     </div>
                     <div class="divider"></div>
                     <div class="status"><i></i>Online</div>
