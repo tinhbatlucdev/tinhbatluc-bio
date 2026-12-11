@@ -481,7 +481,11 @@ function setX(x, animate) {
 thumb.addEventListener('pointerdown', e => {
     if (done) return;
     // iOS Safari chỉ cho phép phát audio khi bắt đầu trực tiếp từ thao tác chạm của người dùng.
-    if (musicEnabled && bioAudio && bioAudio.paused) {
+    musicEnabled = true;
+    if (musicToggle) musicToggle.setAttribute('aria-checked', 'true');
+    if (bioAudio && bioAudio.paused) {
+        bioAudio.muted = false;
+        bioAudio.volume = 1;
         const startRequest = bioAudio.play();
         if (startRequest && typeof startRequest.catch === 'function') {
             startRequest.catch(error => console.warn('Không thể phát nhạc từ thao tác chạm:', error));
