@@ -253,6 +253,11 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* Kích thước thanh vuốt có chừa vị trí riêng cho công tắc nhạc */
+.slider-container { width: 280px; }
+.slider-text { padding-right: 54px; }
+@media (max-width: 340px) { .slider-container { width: min(280px, 90vw); } }
 </style>
 </head>
 <body>
