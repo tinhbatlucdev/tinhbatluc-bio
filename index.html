@@ -57,13 +57,14 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 .slider-wrapper::after { content: ''; position: absolute; inset: -8px; border-radius: 70px; background: conic-gradient(from var(--ang), transparent 0%, rgba(255,255,255,.38) 10%, transparent 28%, rgba(160,170,255,.32) 60%, transparent 78%); filter: blur(8px); animation: angSpin 5s linear infinite; pointer-events: none; }
 .slider-container { width: 280px; }
 .music-toggle {
-    position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 50;
-    width: 42px; min-height: 54px; padding: 5px 3px 4px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    border: 1px solid rgba(220,205,255,.28); border-radius: 22px;
-    color: rgba(255,255,255,.78); background: rgba(24,16,43,.58);
+    position: fixed !important; top: calc(14px + env(safe-area-inset-top, 0px)) !important; right: 14px !important; z-index: 99999 !important;
+    width: 44px !important; min-height: 56px !important; padding: 5px 3px 4px !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 1px !important;
+    visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+    border: 1px solid rgba(220,205,255,.55) !important; border-radius: 22px !important;
+    color: #fff !important; background: rgba(35,20,62,.88) !important;
     font: 700 .68rem/1 system-ui, sans-serif; cursor: pointer;
-    box-shadow: 0 0 12px rgba(160,130,255,.16); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+    box-shadow: 0 0 18px rgba(174,130,255,.48); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
     touch-action: manipulation;
 }
 .music-toggle .music-wings { display: block; font-size: 1.25rem; line-height: 1.1; transform-origin: 50% 75%; animation: flapEmoji .85s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px rgba(220,195,255,.8)); }
