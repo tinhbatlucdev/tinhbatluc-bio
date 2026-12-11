@@ -138,7 +138,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 .avatar::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(from 0deg, #222, #fff, #8c92ff, #222, #fff, #222); animation: spin 4s linear infinite; }
 .avatar::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; box-shadow: 0 0 30px rgba(180,190,255,.45), 0 0 60px rgba(255,255,255,.18); pointer-events: none; animation: haloPulse 3s ease-in-out infinite alternate; }
 @keyframes haloPulse { from { opacity: .5; scale: .97; } to { opacity: 1; scale: 1.05; } }
-.avatar img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #050505; background: #111; }
+.avatar img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; object-position: center center; border: 3px solid #050505; background: #111; }
 .wing { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
 .wing-l { transform: scaleX(-1); }
 .stage.cocoon .wing { opacity: 1; }
