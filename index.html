@@ -267,6 +267,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 <div class="cursor-glow" id="cursor-glow"></div>
 <div class="bg-wings" id="bg-wings"></div>
 <button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
+<audio id="bio-audio" preload="none" loop playsinline src="https://raw.githubusercontent.com/nguyenminhhieu30082013-eng/tinhbatluc-bio/main/assets/music/nhacbio.m4a"></audio>
 
 <main id="welcome-screen">
     <div class="welcome-text">
@@ -516,25 +517,21 @@ const welcome = $('welcome-screen'), bio = $('bio-screen'), flash = $('flash');
 const stage = $('stage'), glass = $('glass'), fx = $('fx');
 const musicToggle = $('music-toggle');
 let musicEnabled = false;
-function loadSpotifyMusic() {
-    const spotifyEmbed = $('spotify-embed');
-    if (!spotifyEmbed) return;
-    if (!spotifyEmbed.dataset.loaded) {
-        spotifyEmbed.src = 'https://open.spotify.com/embed/track/6zTJvSZOSOgkQFZ97c5Rfj?utm_source=generator&theme=0&autoplay=1';
-        spotifyEmbed.dataset.loaded = 'true';
-    }
-}
+const bioAudio = $('bio-audio');
 if (musicToggle) {
     musicToggle.addEventListener('click', e => {
         e.preventDefault();
         e.stopPropagation();
         musicEnabled = !musicEnabled;
         musicToggle.setAttribute('aria-checked', String(musicEnabled));
-        
-        if (musicEnabled && opened) loadSpotifyMusic();
-        if (!musicEnabled) {
-            const player = $('spotify-embed');
-            if (player) { player.src = 'about:blank'; delete player.dataset.loaded; }
+        if (musicEnabled && bioAudio) {
+            const playRequest = bioAudio.play();
+            if (playRequest && typeof playRequest.catch === 'function') {
+                playRequest.catch(error => console.warn('Không thể tự phát nhạc:', error));
+            }
+        } else if (bioAudio) {
+            bioAudio.pause();
+            bioAudio.currentTime = 0;
         }
     });
 }
@@ -544,7 +541,7 @@ function openBio() {
     if (opened) return;
     opened = true;
     if (navigator.vibrate) navigator.vibrate(18);
-    if (musicEnabled) loadSpotifyMusic();
+    if (musicEnabled && bioAudio && bioAudio.paused) bioAudio.play().catch(error => console.warn("Không thể phát nhạc:", error));
     flash.classList.add('go');
     welcome.classList.add('hide-welcome');
     setTimeout(() => {
