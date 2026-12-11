@@ -267,7 +267,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 <div class="cursor-glow" id="cursor-glow"></div>
 <div class="bg-wings" id="bg-wings"></div>
 <button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="true" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
-<audio id="bio-audio" preload="none" loop playsinline src="https://raw.githubusercontent.com/nguyenminhhieu30082013-eng/tinhbatluc-bio/main/assets/music/nhacbio.m4a"></audio>
+<audio id="bio-audio" preload="auto" loop playsinline src="https://raw.githubusercontent.com/nguyenminhhieu30082013-eng/tinhbatluc-bio/main/assets/music/nhacbio.m4a"></audio>
 
 <main id="welcome-screen">
     <div class="welcome-text">
@@ -480,6 +480,13 @@ function setX(x, animate) {
 }
 thumb.addEventListener('pointerdown', e => {
     if (done) return;
+    // iOS Safari chỉ cho phép phát audio khi bắt đầu trực tiếp từ thao tác chạm của người dùng.
+    if (musicEnabled && bioAudio && bioAudio.paused) {
+        const startRequest = bioAudio.play();
+        if (startRequest && typeof startRequest.catch === 'function') {
+            startRequest.catch(error => console.warn('Không thể phát nhạc từ thao tác chạm:', error));
+        }
+    }
     measure();
     dragging = true; startX = e.clientX - cur;
     thumb.setPointerCapture(e.pointerId);
