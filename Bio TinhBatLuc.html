@@ -266,7 +266,7 @@ body { background: #030308; color: #fff; min-height: 100vh; min-height: 100dvh; 
 <div class="vignette"></div>
 <div class="cursor-glow" id="cursor-glow"></div>
 <div class="bg-wings" id="bg-wings"></div>
-<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="true" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
+<button class="music-toggle" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc"><span class="music-wings" aria-hidden="true">🪽</span><span class="music-note" aria-hidden="true">♫</span></button>
 <audio id="bio-audio" preload="auto" loop playsinline src="https://raw.githubusercontent.com/nguyenminhhieu30082013-eng/tinhbatluc-bio/main/assets/music/nhacbio.m4a"></audio>
 
 <main id="welcome-screen">
@@ -523,7 +523,7 @@ function finish() {
 const welcome = $('welcome-screen'), bio = $('bio-screen'), flash = $('flash');
 const stage = $('stage'), glass = $('glass'), fx = $('fx');
 const musicToggle = $('music-toggle');
-let musicEnabled = true;
+let musicEnabled = false;
 const bioAudio = $('bio-audio');
 if (musicToggle) {
     musicToggle.addEventListener('click', e => {
@@ -532,9 +532,15 @@ if (musicToggle) {
         musicEnabled = !musicEnabled;
         musicToggle.setAttribute('aria-checked', String(musicEnabled));
         if (musicEnabled && bioAudio) {
+            bioAudio.muted = false;
+            bioAudio.volume = 1;
+            bioAudio.load();
             const playRequest = bioAudio.play();
             if (playRequest && typeof playRequest.catch === 'function') {
-                playRequest.catch(error => console.warn('Không thể tự phát nhạc:', error));
+                playRequest.catch(error => {
+                    console.warn('Không thể phát nhạc:', error);
+                    musicToggle.setAttribute('aria-label', 'Không phát được nhạc - chạm để thử lại');
+                });
             }
         } else if (bioAudio) {
             bioAudio.pause();
